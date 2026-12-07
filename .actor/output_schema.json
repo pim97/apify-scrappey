@@ -1,6 +1,6 @@
 {
     "actorOutputSchemaVersion": 1,
-    "title": "Scrappey Web Scraper - Output",
+    "title": "Scrappey Web Scraping API – Output",
     "description": "One dataset item per run with the fetched page (HTML, status code, cookies, headers, final URL, session) and optional screenshot, video and extracted text.",
     "properties": {
         "results": {

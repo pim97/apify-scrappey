@@ -436,6 +436,16 @@ try {
         timestamp: new Date().toISOString(),
     };
 
+    // Pass through any other solution fields (links, images, markdown,
+    // intercepted responses, ...) so options like includeLinks reach the output.
+    const mappedSolutionKeys = new Set(['response', 'localStorageData']);
+    const outputRecord = outputData as unknown as Record<string, unknown>;
+    for (const [key, value] of Object.entries(solution as Record<string, unknown>)) {
+        if (!mappedSolutionKeys.has(key) && !(key in outputRecord) && value !== undefined) {
+            outputRecord[key] = value;
+        }
+    }
+
     // Save results to dataset
     await Actor.pushData(outputData);
 

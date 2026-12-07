@@ -1,5 +1,5 @@
 {
-    "title": "Scrappey Web Scraper - Input Configuration",
+    "title": "Scrappey Web Scraping API – Input",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
@@ -23,8 +23,20 @@
             "description": "The HTTP method to use for the request",
             "editor": "select",
             "default": "request.get",
-            "enum": ["request.get", "request.post", "request.put", "request.delete", "request.patch"],
-            "enumTitles": ["GET", "POST", "PUT", "DELETE", "PATCH"]
+            "enum": [
+                "request.get",
+                "request.post",
+                "request.put",
+                "request.delete",
+                "request.patch"
+            ],
+            "enumTitles": [
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "PATCH"
+            ]
         },
         "postData": {
             "title": "Request Body (POST/PUT/PATCH)",
@@ -38,8 +50,14 @@
             "description": "Use 'browser' for full browser rendering (slower, handles JS) or 'request' for HTTP-only mode (faster, cheaper)",
             "editor": "select",
             "default": "browser",
-            "enum": ["browser", "request"],
-            "enumTitles": ["Browser (Full rendering)", "Request (HTTP only)"]
+            "enum": [
+                "browser",
+                "request"
+            ],
+            "enumTitles": [
+                "Browser (Full rendering)",
+                "Request (HTTP only)"
+            ]
         },
         "proxyCountry": {
             "title": "Proxy Country",
@@ -189,5 +207,9 @@
             "maximum": 600000
         }
     },
-    "required": ["scrappeyApiKey", "url"]
+    "required": [
+        "scrappeyApiKey",
+        "url"
+    ],
+    "description": "Paste your Scrappey API key, enter a URL and choose Browser or Request mode. Every other option is optional."
 }

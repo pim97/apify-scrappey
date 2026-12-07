@@ -2,17 +2,19 @@
     "name": "apify-scrappey",
     "version": "1.0.0",
     "type": "module",
-    "description": "Apify actor for web scraping with Scrappey.com - managed browser sessions, proxy rotation, verification handling, and browser automation",
+    "description": "Scrappey web scraping API as an Apify Actor: headless browser rendering, residential and mobile proxies in 120+ countries, sessions and browser actions.",
     "keywords": [
         "apify",
+        "apify-actor",
         "scrappey",
-        "web-scraping",
         "web-scraping-api",
-        "proxy-rotation",
+        "web-scraper",
+        "scraping-api",
+        "headless-browser",
+        "residential-proxies",
         "browser-automation",
-        "data-extraction",
         "javascript-rendering",
-        "managed-browser"
+        "data-extraction"
     ],
     "homepage": "https://scrappey.com",
     "repository": {

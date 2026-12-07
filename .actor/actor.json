@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "apify-scrappey",
-    "title": "Scrappey Web Scraper - Managed Browser & Proxy API",
-    "description": "Web scraping actor for reliable access to modern, JavaScript-heavy websites. Handles automated verification flows, managed browser sessions, proxy rotation, browser automation, and data extraction. Powered by Scrappey.com API.",
+    "title": "Scrappey Web Scraping API – Browser & Proxies",
+    "description": "Web scraping API for JavaScript-heavy websites. Get rendered HTML, text, cookies and screenshots from a real headless browser or fast HTTP mode, with residential and mobile proxies in 120+ countries, sessions and browser actions. Powered by Scrappey.com.",
     "version": "1.0",
     "meta": {
         "templateId": "ts-start"
