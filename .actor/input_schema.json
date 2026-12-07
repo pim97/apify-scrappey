@@ -6,7 +6,7 @@
         "scrappeyApiKey": {
             "title": "Scrappey API Key",
             "type": "string",
-            "description": "Your Scrappey API key. Get one at https://scrappey.com",
+            "description": "Your Scrappey API key. Get one free at https://scrappey.com (no credit card). Without a key the run makes no request and returns instructions instead.",
             "editor": "textfield",
             "isSecret": true
         },
@@ -208,7 +208,6 @@
         }
     },
     "required": [
-        "scrappeyApiKey",
         "url"
     ],
     "description": "Paste your Scrappey API key, enter a URL and choose Browser or Request mode. Every other option is optional."

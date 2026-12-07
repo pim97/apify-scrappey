@@ -163,6 +163,10 @@ See the full list in the [browser actions docs](https://docs.scrappey.com/docs/b
 
 Yes. The Actor sends requests through your Scrappey API key. Sign-up is free and includes a trial, with no credit card required.
 
+### What happens if I run it without an API key?
+
+The run finishes without making a request and saves one result with a link to get a free key and the steps to start. Add your key and run again.
+
 ### When should I use browser mode or request mode?
 
 Use **browser** mode for pages that load content with JavaScript or need clicks and scrolling. Use **request** mode for static HTML and JSON APIs. It's faster and costs a tenth of a browser request.

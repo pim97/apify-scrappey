@@ -6,6 +6,7 @@
 
 import axios, { AxiosError } from 'axios';
 import { Actor } from 'apify';
+import { buildNoKeyResult, hasApiKey } from './no-key.js';
 
 // ============================================================================
 // Type Definitions
@@ -369,11 +370,6 @@ try {
 
     const { scrappeyApiKey, url } = input;
 
-    // Validate required inputs
-    if (!scrappeyApiKey) {
-        throw new Error('Scrappey API key is required! Get one at https://scrappey.com');
-    }
-
     if (!url) {
         throw new Error('Target URL is required!');
     }
@@ -384,6 +380,14 @@ try {
     }
 
     const cmd = normalizeCommand(input.cmd);
+
+    // No key: save a result that explains how to get one, and end the run cleanly.
+    if (!hasApiKey(scrappeyApiKey)) {
+        await Actor.pushData(buildNoKeyResult(url, cmd));
+        await Actor.setStatusMessage('No Scrappey API key provided. Get a free key at https://scrappey.com and run again.');
+        console.log('No Scrappey API key provided. Saved instructions to the dataset; no request was made.');
+        await Actor.exit();
+    }
     console.log(`Executing ${cmd} request to: ${url}`);
 
     // Build request body
