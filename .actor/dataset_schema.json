@@ -1,0 +1,53 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": { "type": "string", "description": "Target URL from the input" },
+            "cmd": { "type": "string", "description": "Command used, e.g. request.get" },
+            "verified": { "type": "boolean", "description": "Whether the request completed successfully" },
+            "statusCode": { "type": ["integer", "null"], "description": "HTTP status code of the final page" },
+            "currentUrl": { "type": ["string", "null"], "description": "Final URL after redirects" },
+            "userAgent": { "type": ["string", "null"], "description": "User agent used for the request" },
+            "cookies": { "type": "array", "description": "Cookies set by the site" },
+            "cookieString": { "type": ["string", "null"], "description": "Cookies as a header string" },
+            "responseHeaders": { "type": ["object", "null"], "description": "Response headers" },
+            "requestHeaders": { "type": ["object", "null"], "description": "Request headers sent" },
+            "html": { "type": ["string", "null"], "description": "Page HTML / response body" },
+            "innerText": { "type": ["string", "null"], "description": "Visible page text (if requested)" },
+            "ipInfo": { "type": ["object", "null"], "description": "Exit IP details" },
+            "session": { "type": ["string", "null"], "description": "Session ID, reusable in later runs" },
+            "timeElapsed": { "type": ["number", "null"], "description": "Request time in ms" },
+            "screenshot": { "type": ["string", "null"], "description": "Base64 screenshot (if requested)" },
+            "screenshotUrl": { "type": ["string", "null"], "description": "Uploaded screenshot URL (if requested)" },
+            "videoUrl": { "type": ["string", "null"], "description": "Session video URL (if requested)" },
+            "javascriptReturn": { "description": "Return values of executed browser actions" },
+            "detectedAntibotProviders": { "type": ["object", "null"], "description": "Verification providers detected on the page" },
+            "localStorage": { "description": "Local storage contents of the page" },
+            "timestamp": { "type": "string", "description": "ISO time the item was saved" }
+        },
+        "required": ["url", "cmd", "verified", "timestamp"]
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["url", "currentUrl", "statusCode", "verified", "timeElapsed", "session", "screenshotUrl", "html", "timestamp"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "Target URL", "format": "link" },
+                    "currentUrl": { "label": "Final URL", "format": "link" },
+                    "statusCode": { "label": "Status", "format": "number" },
+                    "verified": { "label": "OK", "format": "boolean" },
+                    "timeElapsed": { "label": "Time (ms)", "format": "number" },
+                    "session": { "label": "Session", "format": "text" },
+                    "screenshotUrl": { "label": "Screenshot", "format": "image" },
+                    "html": { "label": "HTML", "format": "text" },
+                    "timestamp": { "label": "Saved at", "format": "date" }
+                }
+            }
+        }
+    }
+}
